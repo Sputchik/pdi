@@ -561,7 +561,7 @@ async def main(repo: Repo):
 	txt = progmap_to_txt(progmap)
 	# input(txt)
 
-	input('\nPress any key to push . . . ')
+	# input('\nPress any key to push . . . ')
 
 	commit_msg = f'Update urls.txt: {new_read}'
 	await aio.open(urls_path, 'write', 'w', txt)
