@@ -344,14 +344,14 @@ async def parse_prog_url(name: str, data: str, request_url: str, session) -> str
 				url = li.find('a').get('href')
 				break
 
-	elif name == 'Bluetooth' or name == 'WiFi':
-		button = soup.find('button', {'data-wap_ref': 'download-button'})
-		url = button.get('data-href')
-
+	elif name in ('WiFi', 'Bluetooth'):
+		a_elem = soup.select_one('a#button-download-0')
+		if a_elem:
+			url = a_elem.get('href')
+	
 	elif name == 'Gradle':
-		div = soup.find('div', class_ = 'resources-contents')
-		version = div.find('a').get('name')
-		url = f'https://services.gradle.org/distributions/gradle-{version}-bin.zip'
+		a_elem = soup.find('a', class_ = 'button--cta')
+		url = a_elem.get('href')
 
 	elif name == 'Python':
 		a = soup.find('a', class_ = 'button')
